@@ -150,15 +150,251 @@
                 </div>
             </div>
 
-            <!-- App Detail View (hidden by default) -->
-            <div class="app-detail" id="appDetail">
+            <!-- Camera App -->
+            <div class="app-view" id="cameraView">
                 <div class="app-header">
                     <button class="back-btn" onclick="closeApp()">← Back</button>
-                    <h2 id="appTitle">App</h2>
+                    <h2>Camera</h2>
                     <div style="width: 60px;"></div>
                 </div>
-                <div class="app-content" id="appContent">
-                    <!-- Content loaded dynamically -->
+                <div class="camera-viewfinder">
+                    <div class="camera-grid"></div>
+                    <svg class="flash-icon" width="24" height="24" viewBox="0 0 24 24" fill="white">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54h3v4h4v-4h2.96l-4.49-6.86-2.72 3.32z"/>
+                    </svg>
+                </div>
+                <div class="camera-controls">
+                    <button class="control-btn">Photo</button>
+                    <button class="control-btn active">Video</button>
+                    <button class="control-btn">Portrait</button>
+                </div>
+                <div class="camera-shutter">
+                    <div class="shutter-btn"></div>
+                </div>
+            </div>
+
+            <!-- Photos App -->
+            <div class="app-view" id="photosView">
+                <div class="app-header">
+                    <button class="back-btn" onclick="closeApp()">← Back</button>
+                    <h2>Photos</h2>
+                    <div style="width: 60px;"></div>
+                </div>
+                <div class="photos-tabs">
+                    <button class="tab-btn active">Library</button>
+                    <button class="tab-btn">Albums</button>
+                    <button class="tab-btn">Search</button>
+                </div>
+                <div class="photos-grid">
+                    <div class="photo-item" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <div class="photo-item" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <div class="photo-item" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                    <div class="photo-item" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                    <div class="photo-item" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                    <div class="photo-item" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);"></div>
+                </div>
+            </div>
+
+            <!-- Safari App -->
+            <div class="app-view" id="safariView">
+                <div class="app-header">
+                    <button class="back-btn" onclick="closeApp()">← Back</button>
+                    <h2>Safari</h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11 5C7.13 5 3.96 6.76 2 9.5h16c-1.96-2.74-5.13-4.5-9-4.5zm0 4c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>
+                    </svg>
+                </div>
+                <div class="safari-addressbar">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#999">
+                        <circle cx="12" cy="12" r="8"/>
+                    </svg>
+                    <input type="text" placeholder="Search or enter website URL" value="apple.com">
+                </div>
+                <div class="safari-content">
+                    <div class="web-card">
+                        <h3>Apple</h3>
+                        <p>Discover Apple's latest products and services</p>
+                    </div>
+                    <div class="web-card">
+                        <h3>App Store</h3>
+                        <p>Browse millions of apps for your device</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings App -->
+            <div class="app-view" id="settingsView">
+                <div class="app-header">
+                    <button class="back-btn" onclick="closeApp()">← Back</button>
+                    <h2>Settings</h2>
+                    <div style="width: 60px;"></div>
+                </div>
+                <div class="settings-list">
+                    <div class="settings-item">
+                        <div class="settings-label">
+                            <span class="settings-icon">📶</span>
+                            <span>Wi-Fi</span>
+                        </div>
+                        <span class="settings-value">Connected</span>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-label">
+                            <span class="settings-icon">📡</span>
+                            <span>Bluetooth</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-label">
+                            <span class="settings-icon">🔊</span>
+                            <span>Sound & Haptics</span>
+                        </div>
+                        <span class="settings-arrow">›</span>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-label">
+                            <span class="settings-icon">🌙</span>
+                            <span>Dark Mode</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-label">
+                            <span class="settings-icon">🔋</span>
+                            <span>Battery</span>
+                        </div>
+                        <span class="settings-value">100%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clock App -->
+            <div class="app-view" id="clockView">
+                <div class="app-header">
+                    <button class="back-btn" onclick="closeApp()">← Back</button>
+                    <h2>Clock</h2>
+                    <div style="width: 60px;"></div>
+                </div>
+                <div class="clock-tabs">
+                    <button class="tab-btn active">World Clock</button>
+                    <button class="tab-btn">Alarm</button>
+                    <button class="tab-btn">Timer</button>
+                </div>
+                <div class="clock-list">
+                    <div class="clock-item">
+                        <div class="clock-info">
+                            <h3>San Francisco</h3>
+                            <p>8:41 AM</p>
+                        </div>
+                    </div>
+                    <div class="clock-item">
+                        <div class="clock-info">
+                            <h3>London</h3>
+                            <p>4:41 PM</p>
+                        </div>
+                    </div>
+                    <div class="clock-item">
+                        <div class="clock-info">
+                            <h3>Tokyo</h3>
+                            <p>1:41 AM (Wed)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes App -->
+            <div class="app-view" id="notesView">
+                <div class="app-header">
+                    <button class="back-btn" onclick="closeApp()">← Back</button>
+                    <h2>Notes</h2>
+                    <button class="compose-btn">+</button>
+                </div>
+                <div class="notes-list">
+                    <div class="note-item">
+                        <h3>Meeting Notes</h3>
+                        <p>Discuss project roadmap and timeline for Q2...</p>
+                        <span class="note-date">Today</span>
+                    </div>
+                    <div class="note-item">
+                        <h3>Ideas</h3>
+                        <p>Feature request: Add dark mode support...</p>
+                        <span class="note-date">Yesterday</span>
+                    </div>
+                    <div class="note-item">
+                        <h3>Shopping List</h3>
+                        <p>• Milk • Bread • Eggs • Coffee...</p>
+                        <span class="note-date">2 days ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather App -->
+            <div class="app-view" id="weatherView">
+                <div class="app-header">
+                    <button class="back-btn" onclick="closeApp()">← Back</button>
+                    <h2>Weather</h2>
+                    <div style="width: 60px;"></div>
+                </div>
+                <div class="weather-main">
+                    <div class="weather-icon">☀️</div>
+                    <div class="weather-temp">72°</div>
+                    <div class="weather-desc">Sunny</div>
+                    <div class="weather-location">San Francisco, CA</div>
+                </div>
+                <div class="weather-forecast">
+                    <div class="forecast-item">
+                        <span class="time">10 AM</span>
+                        <span class="temp">68°</span>
+                    </div>
+                    <div class="forecast-item">
+                        <span class="time">12 PM</span>
+                        <span class="temp">72°</span>
+                    </div>
+                    <div class="forecast-item">
+                        <span class="time">3 PM</span>
+                        <span class="temp">75°</span>
+                    </div>
+                    <div class="forecast-item">
+                        <span class="time">6 PM</span>
+                        <span class="temp">70°</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reminders App -->
+            <div class="app-view" id="remindersView">
+                <div class="app-header">
+                    <button class="back-btn" onclick="closeApp()">← Back</button>
+                    <h2>Reminders</h2>
+                    <button class="compose-btn">+</button>
+                </div>
+                <div class="reminders-list">
+                    <div class="reminder-item">
+                        <input type="checkbox" checked>
+                        <span class="reminder-text">Complete project proposal</span>
+                        <span class="reminder-time">Today</span>
+                    </div>
+                    <div class="reminder-item">
+                        <input type="checkbox">
+                        <span class="reminder-text">Call dentist to schedule appointment</span>
+                        <span class="reminder-time">Tomorrow</span>
+                    </div>
+                    <div class="reminder-item">
+                        <input type="checkbox">
+                        <span class="reminder-text">Buy groceries</span>
+                        <span class="reminder-time">3:00 PM</span>
+                    </div>
+                    <div class="reminder-item">
+                        <input type="checkbox" checked>
+                        <span class="reminder-text">Team meeting</span>
+                        <span class="reminder-time">2:00 PM</span>
+                    </div>
                 </div>
             </div>
         </div>

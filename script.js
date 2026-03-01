@@ -11,40 +11,16 @@ function updateTime() {
 updateTime();
 setInterval(updateTime, 60000);
 
-// App content
-const appContent = {
-    camera: {
-        title: 'Camera',
-        content: '<p>📷 Camera app is ready to capture photos and videos.</p><p>This is a mockup of the Camera application interface.</p>'
-    },
-    photos: {
-        title: 'Photos',
-        content: '<p>🖼️ Your photo library is here.</p><p>Tap to view your recent photos, albums, and memories.</p>'
-    },
-    safari: {
-        title: 'Safari',
-        content: '<p>🌐 Browse the web with Safari.</p><p>Fast, secure, and intelligent web browsing experience.</p>'
-    },
-    settings: {
-        title: 'Settings',
-        content: '<p>⚙️ Adjust your device settings.</p><p>Includes Wi-Fi, Bluetooth, Display, Sounds & Haptics, and more.</p>'
-    },
-    clock: {
-        title: 'Clock',
-        content: '<p>⏰ Manage your time with Clock.</p><p>World Clock, Alarm, Stopwatch, and Timer functions available.</p>'
-    },
-    notes: {
-        title: 'Notes',
-        content: '<p>📝 Take and organize your notes.</p><p>Create lists, sketches, and share notes with others.</p>'
-    },
-    weather: {
-        title: 'Weather',
-        content: '<p>🌤️ Check current conditions and forecast.</p><p>Hourly and 10-day weather forecasts with detailed information.</p>'
-    },
-    reminders: {
-        title: 'Reminders',
-        content: '<p>✓ Create and manage your reminders.</p><p>Stay organized with lists, recurring reminders, and notifications.</p>'
-    }
+// App view mapping
+const appViews = {
+    camera: 'cameraView',
+    photos: 'photosView',
+    safari: 'safariView',
+    settings: 'settingsView',
+    clock: 'clockView',
+    notes: 'notesView',
+    weather: 'weatherView',
+    reminders: 'remindersView'
 };
 
 // Handle app icon clicks
@@ -57,28 +33,34 @@ document.querySelectorAll('.app-icon').forEach(icon => {
 
 // Open app
 function openApp(appName) {
-    const appData = appContent[appName];
-    if (!appData) return;
+    const viewId = appViews[appName];
+    if (!viewId) return;
 
     const homeScreen = document.querySelector('.home-screen');
-    const appDetail = document.getElementById('appDetail');
-    const appTitle = document.getElementById('appTitle');
-    const appContentDiv = document.getElementById('appContent');
+    const appView = document.getElementById(viewId);
 
-    appTitle.textContent = appData.title;
-    appContentDiv.innerHTML = appData.content;
+    // Hide all app views
+    document.querySelectorAll('.app-view').forEach(view => {
+        view.classList.remove('active');
+    });
 
     homeScreen.classList.remove('active');
-    appDetail.classList.add('active');
+    appView.classList.add('active');
+
+    triggerHaptic();
 }
 
 // Close app
 function closeApp() {
     const homeScreen = document.querySelector('.home-screen');
-    const appDetail = document.getElementById('appDetail');
 
-    appDetail.classList.remove('active');
+    // Hide all app views
+    document.querySelectorAll('.app-view').forEach(view => {
+        view.classList.remove('active');
+    });
+
     homeScreen.classList.add('active');
+    triggerHaptic();
 }
 
 // Handle back button on phones (for browser back)
@@ -128,3 +110,59 @@ document.addEventListener('wheel', function(e) {
         e.preventDefault();
     }
 }, { passive: false });
+
+// Interactive elements
+document.querySelectorAll('.web-card, .note-item, .reminder-item, .settings-item').forEach(element => {
+    element.addEventListener('click', triggerHaptic);
+});
+
+// Photo item interaction
+document.querySelectorAll('.photo-item').forEach(photo => {
+    photo.addEventListener('click', function() {
+        triggerHaptic();
+        this.style.transform = 'scale(1.05)';
+        setTimeout(() => {
+            this.style.transform = '';
+        }, 200);
+    });
+});
+
+// Update clock times
+function updateClockTimes() {
+    const now = new Date();
+
+    // San Francisco (UTC-7)
+    const sfTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
+    const sfHours = sfTime.getHours() % 12 || 12;
+    const sfMinutes = String(sfTime.getMinutes()).padStart(2, '0');
+    const sfAMPM = sfTime.getHours() >= 12 ? 'PM' : 'AM';
+
+    // London (UTC+0)
+    const londonTime = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/London' }));
+    const londonHours = londonTime.getHours() % 12 || 12;
+    const londonMinutes = String(londonTime.getMinutes()).padStart(2, '0');
+    const londonAMPM = londonTime.getHours() >= 12 ? 'PM' : 'AM';
+
+    // Tokyo (UTC+9)
+    const tokyoTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Tokyo' }));
+    const tokyoHours = tokyoTime.getHours() % 12 || 12;
+    const tokyoMinutes = String(tokyoTime.getMinutes()).padStart(2, '0');
+    const tokyoAMPM = tokyoTime.getHours() >= 12 ? 'PM' : 'AM';
+    const dayName = tokyoTime.toLocaleDateString('en-US', { weekday: 'short' }).substring(0, 3);
+
+    // Update DOM
+    const clockItems = document.querySelectorAll('.clock-item');
+    if (clockItems[0]) {
+        clockItems[0].querySelector('p').textContent = `${sfHours}:${sfMinutes} ${sfAMPM}`;
+    }
+    if (clockItems[1]) {
+        clockItems[1].querySelector('p').textContent = `${londonHours}:${londonMinutes} ${londonAMPM}`;
+    }
+    if (clockItems[2]) {
+        clockItems[2].querySelector('p').textContent = `${tokyoHours}:${tokyoMinutes} ${tokyoAMPM} (${dayName})`;
+    }
+}
+
+// Update clock times on load and every minute
+updateClockTimes();
+setInterval(updateClockTimes, 60000);

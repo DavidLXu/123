@@ -209,8 +209,8 @@ body {
     z-index: 101;
 }
 
-/* App Detail View */
-.app-detail {
+/* App View */
+.app-view {
     display: none;
     flex-direction: column;
     height: 100%;
@@ -218,7 +218,7 @@ body {
     animation: slideIn 0.3s ease;
 }
 
-.app-detail.active {
+.app-view.active {
     display: flex;
 }
 
@@ -236,12 +236,13 @@ body {
 .app-header {
     height: 50px;
     background: #f5f5f5;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid #e0e0e0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 15px;
     margin-top: 44px;
+    flex-shrink: 0;
 }
 
 .back-btn {
@@ -258,18 +259,462 @@ body {
     font-size: 18px;
     font-weight: 600;
     color: #000;
+    flex: 1;
 }
 
-.app-content {
+.compose-btn {
+    background: none;
+    border: none;
+    color: #0A84FF;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 4px 8px;
+    font-weight: 600;
+}
+
+/* Camera App */
+.camera-viewfinder {
     flex: 1;
-    padding: 20px;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.camera-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 33.33% 33.33%;
+    pointer-events: none;
+}
+
+.flash-icon {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: #fff;
+    opacity: 0.7;
+}
+
+.camera-controls {
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    padding: 8px 16px;
+    font-size: 14px;
+    color: #999;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.control-btn.active {
+    color: #0A84FF;
+    border-bottom: 2px solid #0A84FF;
+    margin-bottom: -12px;
+}
+
+.camera-shutter {
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+    background: #fff;
+}
+
+.shutter-btn {
+    width: 70px;
+    height: 70px;
+    border: 4px solid #0A84FF;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.shutter-btn:active {
+    background: rgba(10, 132, 255, 0.1);
+    transform: scale(0.95);
+}
+
+/* Photos App */
+.photos-tabs {
+    display: flex;
+    gap: 16px;
+    padding: 12px 15px;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 8px 12px;
+    font-size: 15px;
+    color: #666;
+    cursor: pointer;
+    font-weight: 500;
+    position: relative;
+}
+
+.tab-btn.active {
+    color: #000;
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #0A84FF;
+    border-radius: 1.5px;
+}
+
+.photos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    padding: 2px;
+    flex: 1;
     overflow-y: auto;
 }
 
-.app-content p {
-    color: #666;
-    line-height: 1.6;
+.photo-item {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.photo-item:active {
+    transform: scale(0.95);
+}
+
+/* Safari App */
+.safari-addressbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    margin: 8px;
+    background: #e8e8e8;
+    border-radius: 20px;
+    flex-shrink: 0;
+}
+
+.safari-addressbar input {
+    flex: 1;
+    background: none;
+    border: none;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+}
+
+.safari-addressbar input::placeholder {
+    color: #999;
+}
+
+.safari-content {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.web-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
     margin-bottom: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.web-card:active {
+    background: #f0f0f0;
+}
+
+.web-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 4px;
+}
+
+.web-card p {
+    font-size: 13px;
+    color: #666;
+}
+
+/* Settings App */
+.settings-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.settings-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.settings-item:active {
+    background: #f5f5f5;
+}
+
+.settings-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.settings-icon {
+    font-size: 20px;
+}
+
+.settings-value {
+    font-size: 14px;
+    color: #999;
+}
+
+.settings-arrow {
+    color: #ccc;
+    font-size: 20px;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    position: relative;
+    width: 50px;
+    height: 30px;
+    display: inline-block;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 30px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: '';
+    height: 26px;
+    width: 26px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+    background-color: #34C759;
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(20px);
+}
+
+/* Clock App */
+.clock-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.clock-item {
+    padding: 16px;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.clock-info h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #000;
+    margin-bottom: 4px;
+}
+
+.clock-info p {
+    font-size: 28px;
+    font-weight: 300;
+    color: #0A84FF;
+}
+
+/* Notes App */
+.notes-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.note-item {
+    padding: 16px;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.note-item:active {
+    background: #f5f5f5;
+}
+
+.note-item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 4px;
+}
+
+.note-item p {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.note-date {
+    font-size: 12px;
+    color: #ccc;
+}
+
+/* Weather App */
+.weather-main {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.weather-icon {
+    font-size: 72px;
+    margin-bottom: 16px;
+}
+
+.weather-temp {
+    font-size: 60px;
+    font-weight: 200;
+    margin-bottom: 8px;
+}
+
+.weather-desc {
+    font-size: 16px;
+    margin-bottom: 4px;
+    opacity: 0.9;
+}
+
+.weather-location {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.weather-forecast {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background: #fff;
+    overflow-x: auto;
+    flex: 1;
+}
+
+.forecast-item {
+    flex-shrink: 0;
+    text-align: center;
+    padding: 12px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    min-width: 60px;
+}
+
+.forecast-item .time {
+    display: block;
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 4px;
+}
+
+.forecast-item .temp {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+}
+
+/* Reminders App */
+.reminders-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.reminder-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.reminder-item:active {
+    background: #f5f5f5;
+}
+
+.reminder-item input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    accent-color: #34C759;
+}
+
+.reminder-text {
+    flex: 1;
+    font-size: 15px;
+    color: #333;
+}
+
+.reminder-item input[type="checkbox"]:checked ~ .reminder-text {
+    color: #999;
+    text-decoration: line-through;
+}
+
+.reminder-time {
+    font-size: 13px;
+    color: #999;
 }
 
 /* Scrollbar styling for iOS feel */
