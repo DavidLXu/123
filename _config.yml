@@ -1,0 +1,35 @@
+# GitHub Pages Configuration
+theme: null
+plugins: []
+
+# Preserve file structure
+include:
+  - manifest.json
+  - .htaccess
+
+# Exclude unnecessary files
+exclude:
+  - .git
+  - .gitignore
+  - node_modules
+  - "*.md"
+
+# Build settings
+markdown: kramdown
+kramdown:
+  input: GFM
+
+# Site settings
+title: iOS Device Mockup
+description: A web app that mimics an iOS device interface
+url: https://davidlxu.github.io/123
+
+# Output settings
+output: _site
+permalink: /:categories/:title:output_ext
+
+# Future settings
+future: false
+
+# Analytics
+google_analytics: null
